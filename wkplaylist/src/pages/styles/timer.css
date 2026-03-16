@@ -1,0 +1,231 @@
+/* ── Workout Done Banner ───────────────────────────────── */
+.workout-done-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(135deg, #14532d, #166534);
+  border: 1px solid #4ade80;
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-top: 20px;
+  width: 100%;
+  max-width: 600px;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(74, 222, 128, 0.2);
+  animation: slideIn 0.4s ease;
+}
+
+.workout-done-banner .done-emoji { font-size: 2rem; flex-shrink: 0; }
+.workout-done-banner strong { font-size: 1.1rem; display: block; }
+.workout-done-banner p { margin: 2px 0 0; font-size: 0.85rem; color: #86efac; }
+.workout-done-banner .timer-save-btn { margin-left: auto; white-space: nowrap; }
+
+/* Número do exercício */
+.exercise-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #3a3a3a;
+  border: 1px solid #555;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #aaa;
+  flex-shrink: 0;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── ExerciseTimer ─────────────────────────────────────── */
+.exercise-timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #1a1a1a;
+  border-radius: 12px;
+  border: 1px solid #333;
+  min-width: 130px;
+  transition: border-color 0.3s;
+}
+
+.exercise-timer.running {
+  border-color: #4ade80;
+  box-shadow: 0 0 12px rgba(74, 222, 128, 0.15);
+}
+
+.exercise-timer.done {
+  border-color: #f87171;
+}
+
+.exercise-timer.resting {
+  border-color: #facc15;
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.15);
+  position: relative;
+}
+
+/* Rest overlay */
+.rest-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(26, 26, 26, 0.92);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  z-index: 2;
+}
+
+.rest-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #facc15;
+}
+
+.rest-countdown {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ring */
+.timer-ring-wrap {
+  position: relative;
+  width: 64px;
+  height: 64px;
+}
+
+.timer-ring {
+  width: 64px;
+  height: 64px;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: #333;
+  stroke-width: 5;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: #4ade80;
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: stroke 0.3s;
+}
+
+.exercise-timer.done .ring-progress {
+  stroke: #f87171;
+}
+
+.timer-display {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Controls */
+.timer-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.timer-btn {
+  background: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 8px;
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, border-color 0.15s;
+  line-height: 1;
+}
+
+.timer-btn:hover:not(.disabled) {
+  background: #3a3a3a;
+  border-color: #666;
+}
+
+.timer-btn.play { border-color: #4ade80; color: #4ade80; }
+.timer-btn.pause { border-color: #facc15; color: #facc15; }
+.timer-btn.reset { border-color: #60a5fa; color: #60a5fa; }
+.timer-btn.edit  { border-color: #a78bfa; color: #a78bfa; }
+.timer-btn.disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Edit panel */
+.timer-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.timer-edit label {
+  font-size: 0.7rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.timer-edit-row {
+  display: flex;
+  gap: 6px;
+}
+
+.timer-edit input {
+  flex: 1;
+  background: #2a2a2a;
+  border: 1px solid #555;
+  border-radius: 6px;
+  color: #fff;
+  padding: 4px 8px;
+  font-size: 0.85rem;
+  width: 0;
+}
+
+.timer-save-btn {
+  background: #4ade80;
+  color: #000;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.timer-save-btn:hover { background: #22c55e; }
+
+/* Total */
+.timer-total {
+  font-size: 0.72rem;
+  color: #888;
+  text-align: center;
+}
+
+.timer-total strong {
+  color: #ccc;
+}
