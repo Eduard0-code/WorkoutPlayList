@@ -158,7 +158,7 @@ export function ExerciseTimer({
         >
           {isRunning ? '⏸' : '▶'}
         </button>
-        <button className="timer-btn reset" onClick={handleReset} title="Reiniciar">↺</button>
+        <button className="timer-btn reset" onClick={handleReset} title="Reiniciar">⫴</button>
         <button
           className="timer-btn edit"
           onClick={() => { setIsEditing(e => !e); setIsRunning(false); }}
